@@ -1,0 +1,11 @@
+import { program } from "./cli/index.js";
+
+  async function main() {
+    await program.parseAsync(process.argv);
+  }
+
+main().catch((error: unknown) => {
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`${message}\n`);
+  process.exitCode = 1;
+});
